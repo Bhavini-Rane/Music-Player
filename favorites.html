@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MoonWave - Your favorite songs collection">
+    <meta name="keywords" content="music, favorites, songs, playlist">
+    <title>Favorites - MoonWave</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        .favorites-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(15, 15, 35, 0.9), rgba(26, 26, 46, 0.9)), url('images/anime-night-sky-illustration (1).jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+
+        .favorites-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .favorites-list {
+            background: var(--surface-color);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .favorite-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .favorite-item:last-child {
+            border-bottom: none;
+        }
+
+        .favorite-item:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .favorite-cover {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-lg);
+            object-fit: cover;
+            box-shadow: var(--shadow-md);
+        }
+
+        .favorite-info {
+            flex: 1;
+        }
+
+        .favorite-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .favorite-artist {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .favorite-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: var(--background-light);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .action-btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .empty-desc {
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            transition: all var(--transition-normal);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: rgba(22, 33, 62, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .favorites-container {
+                padding: 0 1rem;
+            }
+            
+            .favorite-item {
+                padding: var(--spacing-md);
+                gap: var(--spacing-md);
+            }
+            
+            .favorite-cover {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .favorite-name {
+                font-size: 1.125rem;
+            }
+            
+            .back-button {
+                top: 1rem;
+                left: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back to Player</span>
+    </a>
+
+    <main class="favorites-page">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-heart"></i>
+                Favorites
+            </h1>
+            <p class="page-subtitle">Your most loved tracks</p>
+        </div>
+
+        <div class="favorites-container">
+            <div class="favorites-list" id="favoritesList">
+                <!-- Favorites will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        class FavoritesManager {
+            constructor() {
+                this.tracks = [
+                    {
+                        audioSrc: 'tracks/The Kid LAROI - STAY Ft. Justin Bieber.mp3',
+                        coverSrc: 'images/song1.jpg',
+                        name: 'STAY',
+                        artist: 'The Kid LAROI feat. Justin Bieber',
+                        duration: '2:21',
+                        id: 0,
+                    },
+                    {
+                        audioSrc: 'tracks/jungkook - dreamers.mp3',
+                        coverSrc: 'images/song6.jpeg',
+                        name: 'Dreamers',
+                        artist: 'Jungkook',
+                        duration: '3:19',
+                        id: 1,
+                    },
+                    {
+                        audioSrc: 'tracks/Faded - Alan Walker.mp3',
+                        coverSrc: 'images/song7.jpeg',
+                        name: 'Faded',
+                        artist: 'Alan Walker',
+                        duration: '3:32',
+                        id: 2,
+                    },
+                    {
+                        audioSrc: 'tracks/lily rose depp - one of the girls english song.mp3',
+                        coverSrc: 'images/song2.jpg',
+                        name: 'One of the Girls',
+                        artist: 'Lily Rose Depp feat. The Weeknd',
+                        duration: '4:04',
+                        id: 3,
+                    }
+                ];
+
+                this.favoriteIds = [0, 1, 2, 3]; // Default favorites
+                this.loadFavorites();
+            }
+
+            loadFavorites() {
+                const favoritesList = document.getElementById('favoritesList');
+                
+                if (this.favoriteIds.length === 0) {
+                    favoritesList.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fas fa-heart-broken"></i>
+                            </div>
+                            <h3 class="empty-title">No favorites yet</h3>
+                            <p class="empty-desc">Start adding songs to your favorites to see them here</p>
+                            <a href="index.html" class="cta-button">
+                                <i class="fas fa-music"></i>
+                                Browse Music
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                favoritesList.innerHTML = '';
+                
+                this.favoriteIds.forEach(id => {
+                    const track = this.tracks.find(t => t.id === id);
+                    if (track) {
+                        this.createFavoriteItem(track, favoritesList);
+                    }
+                });
+            }
+
+            createFavoriteItem(track, container) {
+                const item = document.createElement('div');
+                item.className = 'favorite-item';
+                item.dataset.trackId = track.id;
+                
+                item.innerHTML = `
+                    <img src="${track.coverSrc}" alt="${track.name}" class="favorite-cover" loading="lazy">
+                    <div class="favorite-info">
+                        <div class="favorite-name">${track.name}</div>
+                        <div class="favorite-artist">${track.artist}</div>
+                    </div>
+                    <div class="favorite-actions">
+                        <button class="action-btn play-btn" title="Play">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="action-btn remove-btn" title="Remove from favorites">
+                            <i class="fas fa-heart-broken"></i>
+                        </button>
+                    </div>
+                `;
+
+                // Add event listeners
+                const playBtn = item.querySelector('.play-btn');
+                const removeBtn = item.querySelector('.remove-btn');
+
+                playBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.playTrack(track);
+                });
+
+                removeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.removeFromFavorites(track.id);
+                });
+
+                item.addEventListener('click', () => {
+                    this.playTrack(track);
+                });
+
+                container.appendChild(item);
+            }
+
+            playTrack(track) {
+                // Store track info in localStorage for the main player
+                localStorage.setItem('selectedTrack', JSON.stringify(track));
+                // Redirect to main player
+                window.location.href = 'index.html';
+            }
+
+            removeFromFavorites(trackId) {
+                this.favoriteIds = this.favoriteIds.filter(id => id !== trackId);
+                localStorage.setItem('favorites', JSON.stringify(this.favoriteIds));
+                this.loadFavorites();
+                this.showNotification('Removed from favorites', 'info');
+            }
+
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                notification.textContent = message;
+                
+                Object.assign(notification.style, {
+                    position: 'fixed',
+                    top: '20px',
+                    right: '20px',
+                    padding: '12px 20px',
+                    borderRadius: '8px',
+                    color: 'white',
+                    fontWeight: '500',
+                    zIndex: '1000',
+                    transform: 'translateX(100%)',
+                    transition: 'transform 0.3s ease-in-out',
+                    backgroundColor: type === 'error' ? '#ef4444' : type === 'success' ? '#10b981' : '#6366f1'
+                });
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 100);
+                
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(100%)';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+        }
+
+        // Initialize favorites manager
+        document.addEventListener('DOMContentLoaded', () => {
+            new FavoritesManager();
+        });
+    </script>
+</body>
+</html>

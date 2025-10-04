@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MoonWave - Explore your favorite artists.">
+    <meta name="keywords" content="music, artists, profile">
+    <title>Artists - MoonWave</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .artists-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(15, 15, 35, 0.9), rgba(26, 26, 46, 0.9)), url('images/beautiful-shot-rocky-mountains-with-starry-night-sky-background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+
+        .artists-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 3rem 0 2rem 0;
+            text-align: center;
+        }
+
+        .artists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .artist-card {
+            background: var(--surface-color);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-normal);
+            cursor: pointer;
+        }
+
+        .artist-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .artist-image {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--radius-lg);
+            object-fit: cover;
+            margin: 0 auto 1rem auto;
+            display: block;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-normal);
+        }
+
+        .artist-card:hover .artist-image {
+            transform: scale(1.05);
+        }
+
+        .artist-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .artist-genre {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .artist-button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-lg);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            width: 100%;
+        }
+
+        .artist-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .bands-section {
+            margin-top: 4rem;
+        }
+
+        .bands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .band-card {
+            background: var(--surface-color);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-normal);
+        }
+
+        .band-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .band-image {
+            width: 150px;
+            height: 150px;
+            border-radius: var(--radius-lg);
+            object-fit: cover;
+            margin: 0 auto 1rem auto;
+            display: block;
+            box-shadow: var(--shadow-md);
+        }
+
+        .band-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .band-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: rgba(22, 33, 62, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.25rem;
+            transition: all var(--transition-fast);
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .artists-container {
+                padding: 0 1rem;
+            }
+            
+            .artists-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+            
+            .bands-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .artist-image {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .band-image {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .back-button {
+                top: 1rem;
+                left: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back to Player</span>
+    </a>
+
+    <main class="artists-page">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-users"></i>
+                Artists & Bands
+            </h1>
+            <p class="page-subtitle">Discover your favorite musicians</p>
+        </div>
+
+        <div class="artists-container">
+            <h2 class="section-title">Featured Artists</h2>
+            <div class="artists-grid">
+                <div class="artist-card">
+                    <img src="images/art1.jpeg" alt="Arijit Singh" class="artist-image" loading="lazy">
+                    <div class="artist-name">Arijit Singh</div>
+                    <div class="artist-genre">Bollywood • Playback Singer</div>
+                    <button class="artist-button">View Profile</button>
+                </div>
+                <div class="artist-card">
+                    <img src="images/art2.jpeg" alt="Ed Sheeran" class="artist-image" loading="lazy">
+                    <div class="artist-name">Ed Sheeran</div>
+                    <div class="artist-genre">Pop • Singer-Songwriter</div>
+                    <button class="artist-button">View Profile</button>
+                </div>
+                <div class="artist-card">
+                    <img src="images/art3.jpeg" alt="Shreya Ghoshal" class="artist-image" loading="lazy">
+                    <div class="artist-name">Shreya Ghoshal</div>
+                    <div class="artist-genre">Bollywood • Playback Singer</div>
+                    <button class="artist-button">View Profile</button>
+                </div>
+                <div class="artist-card">
+                    <img src="images/art4.jpg" alt="Kim Seokjin" class="artist-image" loading="lazy">
+                    <div class="artist-name">Kim Seokjin (Jin)</div>
+                    <div class="artist-genre">K-Pop • BTS Member</div>
+                    <button class="artist-button">View Profile</button>
+                </div>
+                <div class="artist-card">
+                    <img src="images/art5.jpg" alt="J-Hope" class="artist-image" loading="lazy">
+                    <div class="artist-name">Jung Hoseok (J-Hope)</div>
+                    <div class="artist-genre">K-Pop • Rapper</div>
+                    <button class="artist-button">View Profile</button>
+                </div>
+                <div class="artist-card">
+                    <img src="images/art6.jpeg" alt="Jennie" class="artist-image" loading="lazy">
+                    <div class="artist-name">Jennie</div>
+                    <div class="artist-genre">K-Pop • BLACKPINK</div>
+                    <button class="artist-button">View Profile</button>
+                </div>
+                <div class="artist-card">
+                    <img src="images/art7.jpeg" alt="The Weeknd" class="artist-image" loading="lazy">
+                    <div class="artist-name">The Weeknd</div>
+                    <div class="artist-genre">R&B • Pop</div>
+                    <button class="artist-button">View Profile</button>
+                </div>
+                <div class="artist-card">
+                    <img src="images/art8.jpeg" alt="Taylor Swift" class="artist-image" loading="lazy">
+                    <div class="artist-name">Taylor Swift</div>
+                    <div class="artist-genre">Pop • Country</div>
+                    <button class="artist-button">View Profile</button>
+                </div>
+                <div class="artist-card">
+                    <img src="images/art9.jpeg" alt="Justin Bieber" class="artist-image" loading="lazy">
+                    <div class="artist-name">Justin Bieber</div>
+                    <div class="artist-genre">Pop • R&B</div>
+                    <button class="artist-button">View Profile</button>
+                </div>
+            </div>
+
+            <div class="bands-section">
+                <h2 class="section-title">Popular Bands</h2>
+                <div class="bands-grid">
+                    <div class="band-card">
+                        <img src="images/band1.jpg" alt="Coldplay" class="band-image" loading="lazy">
+                        <div class="band-name">Coldplay</div>
+                        <div class="band-description">British rock band known for hits like "Fix You", "Viva La Vida", and "Yellow".</div>
+                    </div>
+                    <div class="band-card">
+                        <img src="images/band2.jpeg" alt="BTS" class="band-image" loading="lazy">
+                        <div class="band-name">BTS</div>
+                        <div class="band-description">Global K-pop sensation famous for energetic performances and hits like "Dynamite" and "Butter".</div>
+                    </div>
+                    <div class="band-card">
+                        <img src="images/band3.jpeg" alt="Maroon 5" class="band-image" loading="lazy">
+                        <div class="band-name">Maroon 5</div>
+                        <div class="band-description">American pop-rock band known for their catchy melodies and songs like "Sugar" and "Moves Like Jagger".</div>
+                    </div>
+                    <div class="band-card">
+                        <img src="images/band4.jpeg" alt="Imagine Dragons" class="band-image" loading="lazy">
+                        <div class="band-name">Imagine Dragons</div>
+                        <div class="band-description">American rock band popular for anthemic songs like "Believer", "Radioactive", and "Thunder".</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com" target="_blank" class="social-link" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com" target="_blank" class="social-link" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.twitter.com" target="_blank" class="social-link" title="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="mailto:example@example.com" class="social-link" title="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MoonWave - Your ultimate music streaming experience" />
+    <meta name="keywords" content="music, player, streaming, songs, playlist" />
+
+    <!-- FONT AWESOME ICONS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- STYLES -->
+    <link rel="stylesheet" href="./styles.css" />
+    <!-- PWA MANIFEST -->
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#6366f1" />
+    <title>MoonWave - Music Player</title>
+  </head>
+  
+  <body>
+    <header class="main-header">
+      <div class="header-container">
+        <nav class="nav-links">
+          <a href="home.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+          <a href="favorites.html" class="nav-link">
+            <i class="fas fa-heart"></i>
+            <span>Favorites</span>
+          </a>
+          <a href="artists.html" class="nav-link">
+            <i class="fas fa-users"></i>
+            <span>Artists</span>
+          </a>
+        </nav>
+        
+        <h1 class="logo">MoonWave</h1>
+        
+        <div class="search-bar">
+          <input type="text" id="search" placeholder="Search for songs..." />
+          <i class="fas fa-search search-icon"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="player-section">
+        <!-- CURRENT PLAYING HEADER -->
+        <div class="current-track">
+          <img
+            src="images/song1.jpg"
+            alt="playing-cover"
+            class="current-cover"
+          />
+          <div class="track-info">
+            <h3 class="current-track-name">Select a track</h3>
+            <p class="current-track-desc">Choose from the playlist below</p>
+          </div>
+        </div>
+
+        <!-- PLAYLIST SECTION -->
+        <div class="playlist-section">
+          <h2 class="playlist-title">
+            <i class="fas fa-music"></i>
+            Playlist
+          </h2>
+          
+          <!-- TRACK LIST -->
+          <ul class="track-list" id="trackList">
+            <!-- Tracks will be dynamically loaded here -->
+          </ul>
+        </div>
+
+        <!-- MUSIC CONTROLS -->
+        <footer class="player-controls">
+          <!-- PROGRESS BAR -->
+          <div class="progress-container">
+            <div class="progress-bar" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+              <div class="progress-handle" id="progressHandle"></div>
+            </div>
+          </div>
+
+          <!-- TIME DISPLAY -->
+          <div class="time-display">
+            <span class="current-time" id="currentTime">0:00</span>
+            <span class="total-time" id="totalTime">0:00</span>
+          </div>
+
+          <!-- CONTROL BUTTONS -->
+          <div class="control-buttons">
+            <button class="control-btn shuffle-btn" id="shuffleBtn" title="Shuffle">
+              <i class="fas fa-random"></i>
+            </button>
+            <button class="control-btn prev-btn" id="prevBtn" title="Previous">
+              <i class="fas fa-step-backward"></i>
+            </button>
+            <button class="control-btn play-pause-btn" id="playPauseBtn" title="Play/Pause">
+              <i class="fas fa-play"></i>
+            </button>
+            <button class="control-btn next-btn" id="nextBtn" title="Next">
+              <i class="fas fa-step-forward"></i>
+            </button>
+            <button class="control-btn repeat-btn" id="repeatBtn" title="Repeat">
+              <i class="fas fa-redo"></i>
+            </button>
+          </div>
+
+          <!-- VOLUME CONTROL -->
+          <div class="volume-control">
+            <button class="control-btn volume-btn" id="volumeBtn" title="Mute/Unmute">
+              <i class="fas fa-volume-up"></i>
+            </button>
+            <div class="volume-slider">
+              <input type="range" id="volumeSlider" min="0" max="100" value="70">
+            </div>
+          </div>
+        </footer>
+      </section>
+    </main>
+    
+    <audio id="audio" preload="metadata"></audio>
+    
+    <!-- JS -->
+    <script src="./script.js"></script>
+  </body>
+</html>

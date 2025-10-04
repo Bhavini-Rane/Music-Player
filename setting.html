@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+
+    .settings-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .setting-item {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    #volume-value,
+    #bass-value,
+    #treble-value {
+      display: inline-block;
+      margin-left: 10px;
+    }
+
+    body.light-theme {
+      background-color: #ffffff;
+      color: #333;
+    }
+
+    body.dark-theme {
+      background-color: #333;
+      color: #ffffff;
+    }
+
+    .dark-theme .settings-container {
+      background-color: #444;
+      box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <h1>Music Player Settings</h1>
+
+    <!-- Volume Control -->
+    <div class="setting-item">
+      <label for="volume">Volume Control</label>
+      <input type="range" id="volume" min="0" max="100" value="50" oninput="updateVolumeValue(this.value)">
+      <span id="volume-value">50</span>%
+    </div>
+
+    <!-- Theme Selector -->
+    <div class="setting-item">
+      <label for="theme">Choose Theme</label>
+      <select id="theme" onchange="changeTheme(this.value)">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+
+    <!-- Playback Speed -->
+    <div class="setting-item">
+      <label for="speed">Playback Speed</label>
+      <select id="speed" onchange="changeSpeed(this.value)">
+        <option value="1">Normal</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+    </div>
+
+    <!-- Equalizer Settings -->
+    <div class="setting-item">
+      <label for="bass">Bass</label>
+      <input type="range" id="bass" min="0" max="100" value="50" oninput="updateBassValue(this.value)">
+      <span id="bass-value">50</span>
+    </div>
+
+    <div class="setting-item">
+      <label for="treble">Treble</label>
+      <input type="range" id="treble" min="0" max="100" value="50" oninput="updateTrebleValue(this.value)">
+      <span id="treble-value">50</span>
+    </div>
+  </div>
+
+  <script>
+    // Volume Control
+    function updateVolumeValue(value) {
+      document.getElementById('volume-value').textContent = value;
+    }
+
+    // Theme Selector
+    function changeTheme(theme) {
+      if (theme === 'dark') {
+        document.body.classList.add('dark-theme');
+        document.body.classList.remove('light-theme');
+      } else {
+        document.body.classList.add('light-theme');
+        document.body.classList.remove('dark-theme');
+      }
+    }
+
+    // Playback Speed
+    function changeSpeed(speed) {
+      console.log("Playback speed set to " + speed + "x");
+    }
+
+    // Equalizer Settings
+    function updateBassValue(value) {
+      document.getElementById('bass-value').textContent = value;
+    }
+
+    function updateTrebleValue(value) {
+      document.getElementById('treble-value').textContent = value;
+    }
+  </script>
+</body>
+</html>
